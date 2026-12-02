@@ -1,0 +1,16 @@
+# ---- Python ----
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ---- 运行时生成（配对表随仓库提供，特征由 build_dataset.py 现场拼出）----
+data/merged/features.npz
+
+# ---- 图片集（232 MB，随压缩包提交，不进 git）----
+data/raw/
+
+# ---- 临时文件 ----
+_test_*.npz
+*.log
+Thumbs.db
+.DS_Store

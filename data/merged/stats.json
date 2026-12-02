@@ -1,0 +1,138 @@
+{
+  "images": 13482,
+  "writers": 168,
+  "pos_pool": 46893,
+  "forge_pool": 34680,
+  "folds": {
+    "0": {
+      "train_writers": 134,
+      "test_writers": 34,
+      "mode": "full",
+      "pos": 38853,
+      "forge": 38853,
+      "cross": 38853,
+      "total": 116559,
+      "by_lib": {
+        "cross": {
+          "cedar": 12144,
+          "chisig": 25629,
+          "chsig": 1080
+        },
+        "forge": {
+          "cedar": 35492,
+          "chisig": 0,
+          "chsig": 3361
+        },
+        "pos": {
+          "cedar": 12144,
+          "chisig": 25629,
+          "chsig": 1080
+        }
+      }
+    },
+    "1": {
+      "train_writers": 134,
+      "test_writers": 34,
+      "mode": "full",
+      "pos": 36764,
+      "forge": 36764,
+      "cross": 36764,
+      "total": 110292,
+      "by_lib": {
+        "cross": {
+          "cedar": 12144,
+          "chisig": 23540,
+          "chsig": 1080
+        },
+        "forge": {
+          "cedar": 33584,
+          "chisig": 0,
+          "chsig": 3180
+        },
+        "pos": {
+          "cedar": 12144,
+          "chisig": 23540,
+          "chsig": 1080
+        }
+      }
+    },
+    "2": {
+      "train_writers": 134,
+      "test_writers": 34,
+      "mode": "full",
+      "pos": 36011,
+      "forge": 36011,
+      "cross": 36011,
+      "total": 108033,
+      "by_lib": {
+        "cross": {
+          "cedar": 12144,
+          "chisig": 22787,
+          "chsig": 1080
+        },
+        "forge": {
+          "cedar": 32896,
+          "chisig": 0,
+          "chsig": 3115
+        },
+        "pos": {
+          "cedar": 12144,
+          "chisig": 22787,
+          "chsig": 1080
+        }
+      }
+    },
+    "3": {
+      "train_writers": 135,
+      "test_writers": 33,
+      "mode": "full",
+      "pos": 39031,
+      "forge": 39031,
+      "cross": 39031,
+      "total": 117093,
+      "by_lib": {
+        "cross": {
+          "cedar": 12144,
+          "chisig": 25807,
+          "chsig": 1080
+        },
+        "forge": {
+          "cedar": 35655,
+          "chisig": 0,
+          "chsig": 3376
+        },
+        "pos": {
+          "cedar": 12144,
+          "chisig": 25807,
+          "chsig": 1080
+        }
+      }
+    },
+    "4": {
+      "train_writers": 135,
+      "test_writers": 33,
+      "mode": "full",
+      "pos": 36913,
+      "forge": 36913,
+      "cross": 36913,
+      "total": 110739,
+      "by_lib": {
+        "cross": {
+          "cedar": 12144,
+          "chisig": 23689,
+          "chsig": 1080
+        },
+        "forge": {
+          "cedar": 33720,
+          "chisig": 0,
+          "chsig": 3193
+        },
+        "pos": {
+          "cedar": 12144,
+          "chisig": 23689,
+          "chsig": 1080
+        }
+      }
+    }
+  }
+}

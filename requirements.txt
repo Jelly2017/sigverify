@@ -1,0 +1,8 @@
+# 运行时依赖：纯 CPU 即可跑完（约 3 分钟）
+numpy>=1.26
+pandas>=2.0
+torch==2.7.1
+torchvision==0.22.1
+scikit-learn>=1.4
+matplotlib>=3.8
+pillow>=10.0
