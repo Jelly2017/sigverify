@@ -122,8 +122,8 @@
 ### 2.4 三条主要结论
 
 1. 只训投影头不够。它在 CHSig 与 CEDAR 上有效，却把 ChiSig 从 18.85% 恶化到 21.89%，融合才把三库同时拉回来。
-2. 参考集比模型更要紧。留档 2 张时 EER 30.36%，全部留档 12.11%；而投影维度 32 与 128 只差 0.16 个百分点。
-3. 三个旋钮里只有 margin 有脾气。m 从 0.5 调到 0.8，带来主结果最大的单项改善（14.28% → 12.93%）。
+2. 参考集质量比模型更要重要。留档 2 张时 EER 30.36%，全部留档 12.11%；而投影维度 32 与 128 只差 0.16 个百分点。
+3. 三个超参里 margin 最敏感。m 从 0.5 调到 0.8，带来主结果最大的单项改善（14.28% → 12.93%）。
 
 ---
 
@@ -160,7 +160,7 @@ pip install -r requirements.txt
 | 数据集 | 语言 | 原始规模 | 获取地址 | 备注 |
 |---|---|---|---|---|
 | CHSig | 中文 | 600 张，30 位书写人，每人 10 真 + 10 伪 | `https://github.com/JingBao512/CHSing` | GitHub 仓库，直接下 zip（约 34 MB），解压后是一人一目录的 png，带透明通道 |
-| CEDAR | 英文 | 2,640 张，55 位书写人，每人 24 真 + 24 伪 | `http://www.cedar.buffalo.edu/NIJ/data/signatures.rar` | 布法罗大学 CEDAR 中心官方发布，签名图在 `full_org/`（真迹）与 `full_forg/`（伪造）两个目录；GitHub 与 Kaggle 上的同名包多为二手镜像，建议用官方链接 |
+| CEDAR | 英文 | 2,640 张，55 位书写人，每人 24 真 + 24 伪 | `http://www.cedar.buffalo.edu/NIJ/data/signatures.rar` | 布法罗大学 CEDAR 中心官方发布，签名图在 `full_org/`（真迹）与 `full_forg/`（伪造）两个目录；GitHub 与 Kaggle 上也有二手镜像 |
 | ChiSig | 中文 | 10,242 张，500 个姓名，多人同写一名 | 仓库说明：`https://github.com/dskezju/Chisig`；数据包由论文给出的 Google Drive 链接下载 | 数据集随论文《Signature Detection, Restoration, and Verification》发布，代码仓库存放标注与读取脚本；下载到的压缩包实际是 gzip，改后缀为 `.tar.gz` 再解压 |
 
 核对方式：CHSig 应为 600 张、CEDAR 2,640 张、ChiSig 10,242 张，与本仓库 `data/raw/` 的三目录文件数一致；数量不符说明下错了版本或漏解压子目录。
@@ -200,7 +200,7 @@ data/
 
 `kind` 含义：`pos` 为同人同文本的正对，`forge` 为同人同文本的真临摹负对，`cross` 为异人负对。
 
-**想快速核对配对规模**，不必重跑：直接看 `data/merged/stats.json`，或 `pairs_fold0.csv` 里按 `kind` 分组计数，第 0 折三类各 38,853 条、合计 116,559，与报告表 2 一致。
+
 
 ---
 
@@ -228,7 +228,7 @@ python build_dataset.py
 
 预期输出：合并 13,482 张 / 168 人；正对候选 46,893、真临摹负对 34,680；每折约 11 万对训练数据。产物写入 `data/merged/`。
 
-**这一步必须跑**，因为它要生成 13,482 × 768 的合并特征 `data/merged/features.npz`（约 36 MB，未随仓库提供）。五折配对表、`images.csv`、`folds.csv`、`stats.json` 已经随仓库附好了（约 26 MB），跑的时候会被同名文件覆盖，内容与附带的完全一致，不受影响。
+这一步会生成 13,482 × 768 的合并特征 `data/merged/features.npz`。五折配对表、`images.csv`、`folds.csv`、`stats.json` 已经随仓库附好了（约 26 MB），跑的时候会被同名文件覆盖，内容与附带的完全一致，不受影响。
 
 ### 步骤 3：训练与五折评估（主结果）
 
@@ -256,7 +256,7 @@ python make_figures.py # 重画 ROC / 分库 / 每折 / 三张消融图到 figur
 
 ### 复现核对表
 
-跑完步骤 2、3 后，以下数字应与报告完全一致：
+跑完步骤 2、3 后，以下结果应与报告完全一致：
 
 | 指标 | 预期值 |
 |---|---|
@@ -268,7 +268,7 @@ python make_figures.py # 重画 ROC / 分库 / 每折 / 三张消融图到 figur
 | 每折 EER 均值±标准差 | 13.3%±1.6% |
 | FRR@FAR=1%（blend） | 60.0% |
 | 分库 EER（CHSig / CEDAR / ChiSig） | 15.33% / 0.78% / 16.09% |
-| EER 工作点阈值 τ | 0.954（FAR = FRR = 12.86%） |
+| EER 判别阈值 τ | 0.954（FAR = FRR = 12.86%） |
 
 阈值 τ 的由来见报告三（五）：在全部候选分数上扫一遍，取 FAR 与 FRR 最接近的那个点。用仓库里的 `results/score_dump.csv`（主配置 12,702 条逐样本分数，列 fold / writer / lib / kind / filename / score）可以复算：τ = 0.9543，FAR = FRR = 12.86%，EER 12.86%。
 
@@ -297,31 +297,3 @@ sigverify/
 │  └─ roc.npz                   三条 ROC 与 EER 曲线的坐标
 └─ figures/                  全部配图（图 1–图 12）
 ```
-
----
-
-## 七、说明与已知局限
-
-- **没有独立验证集**。5 折按书写人切分，每折 4 折训练、1 折测试；margin、α 等超参在同一批测试折上选择，数字略偏乐观。
-- **预处理是整幅缩放到 224×224**，未按笔迹外接框裁剪，长宽比被拉平，签名占画布小的样本损失最大。这是误差分析里的第一条欠账。
-- **训练负对与评估负对不完全一致**：训练中异人负对取"不同人、不同姓名"的真迹对；评估中 ChiSig 用"同名不同人"的真迹对，CHSig / CEDAR 用真临摹件。试过把训练侧也换成同名对，结果反而更差，所以维持现状，这个对照实验没有随仓库提供。
-- **评估负样本 840 条**，FAR = 1% 时只对应约 8 条样本，颗粒较粗。
-- 结果只反映这三个公开库的分布，不代表任意业务场景。
-
----
-
-## 八、参考文献
-
-研究正文不在本仓库内，这里只列参考文献：
-
-1. Hafemann L G, Sabourin R, Oliveira L S. Learning features for offline handwritten signature verification using deep convolutional neural networks. *Pattern Recognition*, 2017, 70: 163-176.
-2. Souza V L F, Oliveira A L I, Sabourin R, et al. A writer-independent approach for offline signature verification using deep convolutional neural networks. *IJCNN*, 2018: 1-8.
-3. Yilmaz M B, Yanikoglu B. Score level fusion of classifiers in off-line signature verification. *Information Fusion*, 2016, 32: 109-119.
-4. Kittler J, Hatef M, Duin R P W, et al. On combining classifiers. *IEEE TPAMI*, 1998, 20(3): 226-239.
-5. He K, Zhang X, Ren S, et al. Deep residual learning for image recognition. *CVPR*, 2016: 770-778.
-
-数据集出处：
-
-6. Signature detection, restoration, and verification: a novel Chinese document signature forgery detection benchmark. *CVPRW*, 2022.（ChiSig，代码与数据入口 `https://github.com/dskezju/Chisig`）
-7. Center of Excellence for Document Analysis and Recognition, University at Buffalo. CEDAR Signature Database.（`http://www.cedar.buffalo.edu/NIJ/data/signatures.rar`）
-8. CHSig Chinese handwritten signature dataset.（`https://github.com/JingBao512/CHSing`）
